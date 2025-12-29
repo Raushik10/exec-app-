@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: exec-backend
+spec:
+  selector:
+    matchLabels:
+      app: exec-backend
+  template:
+    metadata:
+      labels:
+        app: exec-backend
+    spec:
+      containers:
+      - name: exec-backend
+        image: docker.io/raushik/exec-backend
+        ports:
+        - containerPort: 8000
+        env:
+        - name: MONGO_HOST
+          value: mongo
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: exec-backend
+spec:
+  selector:
+    app: exec-backend
+  ports:
+  - port: 80
+    targetPort: 8000
+
