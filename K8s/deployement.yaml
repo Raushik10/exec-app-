@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: airo
+  labels:
+     desc: airo-app-deployement
+spec:
+  selector:
+    matchLabels:
+      app: airo
+  replicas: 1    
+  template:
+    metadata:
+      labels:
+        app: airo
+    spec:
+      containers:
+      - name: airo-main
+        image: docker.io/raushik/airo:latest
+        ports:
+        - containerPort: 8000
+        env:
+        - name: tree
+          value: good
+           

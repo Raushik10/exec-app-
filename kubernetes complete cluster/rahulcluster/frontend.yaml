@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: exec-frontend
+spec:
+  selector:
+    matchLabels:
+      app: exec-frontend
+  template:
+    metadata:
+      labels:
+        app: exec-frontend
+    spec:
+      containers:
+      - name: exec-frontend
+        image: docker.io/raushik/exec-frontend
+        ports:
+        - containerPort: 9000
+        env:
+        - name: BACKEND_URL
+          value: http://exec-backend 
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: exec-frontend
+spec:
+  selector:
+    app: exec-frontend
+  ports:
+  - port: 80
+    targetPort: 9000

@@ -1,0 +1,48 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: exec 
+  labels:
+    app.kubernetes.io/name: exec 
+spec:
+  rules:
+  - host: app.exec.ml
+    http:
+      paths:
+      - pathType: Prefix 
+        path: "/"
+        backend:
+          service:
+            name: exec-frontend
+            port: 
+              number: 80
+  - host: backend.exec.ml
+    http:
+      paths:
+      - pathType: Prefix 
+        path: "/"
+        backend:
+          service:
+            name: exec-backend
+            port: 
+              number: 80
+  - host: express.exec.ml
+    http:
+      paths:
+      - pathType: Prefix 
+        path: "/"
+        backend:
+          service:
+            name: mongo-express
+            port: 
+              number: 80    
+
+
+
+
+
+
+
+
+                                  
+        
